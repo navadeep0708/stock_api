@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stock API Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📈 Stock Market Dashboard</h1>
+
+<label>Select Company</label>
+
+<select id="symbol">
+<option value="AAPL">Apple</option>
+<option value="MSFT">Microsoft</option>
+<option value="TSLA">Tesla</option>
+<option value="AMZN">Amazon</option>
+<option value="GOOGL">Google</option>
+</select>
+
+<div class="buttons">
+
+<button onclick="company()">Company Info</button>
+<button onclick="stock()">Stock Data</button>
+<button onclick="historical()">Historical</button>
+<button onclick="analysis()">Analysis</button>
+
+</div>
+
+<pre id="output"></pre>
+
+</div>
+
+<script>
+
+function company(){
+let s=document.getElementById("symbol").value
+fetch("/company/"+s)
+.then(res=>res.json())
+.then(data=>{
+document.getElementById("output").innerText=JSON.stringify(data,null,2)
+})
+}
+
+function stock(){
+let s=document.getElementById("symbol").value
+fetch("/stock/"+s)
+.then(res=>res.json())
+.then(data=>{
+document.getElementById("output").innerText=JSON.stringify(data,null,2)
+})
+}
+
+function historical(){
+let s=document.getElementById("symbol").value
+fetch("/historical/"+s)
+.then(res=>res.json())
+.then(data=>{
+document.getElementById("output").innerText=JSON.stringify(data,null,2)
+})
+}
+
+function analysis(){
+let s=document.getElementById("symbol").value
+fetch("/analysis/"+s)
+.then(res=>res.json())
+.then(data=>{
+document.getElementById("output").innerText=JSON.stringify(data,null,2)
+})
+}
+
+</script>
+
+</body>
+</html>
